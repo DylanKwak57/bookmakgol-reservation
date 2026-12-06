@@ -1062,13 +1062,29 @@
             th: '🚧 สาขาเอกมัยปิดปรับปรุงภายใน วันที่ 15-19 มิถุนายน\nกรุณาเลือกวันอื่น\n(สาขาพร้อมพงษ์เปิดบริการตามปกติ)',
             en: '🚧 Ekamai branch is closed for renovation from June 15-19.\nPlease select another date.\n(Phrom Phong branch is open as usual.)'
         };
+        // ===== 매년 정기 휴무일 (MM-DD, 전 지점) =====
+        // 2026-12-06 사장님 요청: 매년 12월 31일 휴무
+        const ANNUAL_CLOSED_DAYS = ['12-31'];
+        const ANNUAL_CLOSED_MESSAGE = {
+            ko: '🔒 매년 12월 31일은 휴무입니다.\n다른 날짜를 선택해 주세요.',
+            th: '🔒 ร้านปิดทำการทุกวันที่ 31 ธันวาคมของทุกปี\nกรุณาเลือกวันอื่น',
+            en: '🔒 We are closed on December 31 every year.\nPlease select another date.'
+        };
+        function isAnnualClosed(dateStr) {
+            return !!(dateStr && ANNUAL_CLOSED_DAYS.includes(dateStr.slice(5)));
+        }
         // 선택한 지점/날짜가 휴무일인지 판정
         function isBlackedOut(branch, dateStr) {
+            if (isAnnualClosed(dateStr)) return true;
             return !!(branch && dateStr && BLACKOUT_DATES[branch] && BLACKOUT_DATES[branch].includes(dateStr));
         }
         // 현재 선택된 지점+날짜가 휴무일이면 안내 후 true 반환
         function blackoutGuard() {
             const dateStr = document.getElementById('date').value;
+            if (isAnnualClosed(dateStr)) {
+                alert(ANNUAL_CLOSED_MESSAGE[currentLang] || ANNUAL_CLOSED_MESSAGE.en);
+                return true;
+            }
             if (isBlackedOut(selectedBranch, dateStr)) {
                 alert(BLACKOUT_MESSAGE[currentLang] || BLACKOUT_MESSAGE.en);
                 return true;
