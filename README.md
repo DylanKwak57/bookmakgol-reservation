@@ -58,10 +58,13 @@ bookmakgol-reservation/
 ├── README.md                              # 프로젝트 문서
 ├── bookmakgol-reservation-plan.md         # 프로젝트 기획서
 │
-├── n8n Workflows (3개)
-│   ├── workflow-1-reservation-intake.json  # 예약 접수 + 관리자 알림
-│   ├── workflow-2-button-handler.json      # 확정/취소 버튼 처리
-│   └── workflow-3-reminder-system.json     # 자동 리마인더 발송
+├── n8n Workflow (1개 · 입구 4개 — 2026-12-06 n8n에서 직접 확인)
+│   └── Bookmakgol_Book                     # 아래 4가지가 한 워크플로에 합쳐져 있음
+│       ├── 웹훅 bookmakgol-reservation     # 예약 접수 + 관리자 알림 (예약 화면 POST)
+│       ├── 웹훅 check-availability         # 룸 빈자리 확인 (예약 화면 GET)
+│       ├── 웹훅 bookmakgol-admin           # 관리자 메일 속 확정/취소 버튼
+│       └── 매일 09:00 (방콕)                # 내일 예약 리마인더 발송
+│   ※ 예전 문서의 "워크플로 3개(json 파일 3개)"는 하나로 합쳐졌고, 이 저장소에 json 파일은 없음
 │
 └── Notion Database
     └── 북막골 예약 관리                    # 예약 데이터 저장/관리
@@ -78,6 +81,7 @@ bookmakgol-reservation/
     └─ 고객 화면에 예약금 정보 표시 (Room 예약 시)
     ↓
 고객 입금 (Room 예약 시)
+    ├─ 예약 화면에서 영수증 사진 첨부 → Google Drive 저장 (2026-12-06 확인)
     ├─ LINE으로 영수증 전송 (@853oabjm)
     └─ 이름 + 날짜 함께 전송
     ↓
@@ -104,9 +108,11 @@ D-1 오전 9시
 
 #### 1. n8n Webhook URLs
 ```
-워크플로우 1: https://n8n.57tb.art/webhook/bookmakgol-reservation
-워크플로우 2: https://n8n.57tb.art/webhook/bookmakgol-admin
+예약 접수: https://dylan-automation.app.n8n.cloud/webhook/bookmakgol-reservation
+빈자리 확인: https://dylan-automation.app.n8n.cloud/webhook/check-availability
+확정/취소 버튼: https://dylan-automation.app.n8n.cloud/webhook/bookmakgol-admin
 ```
+(2026-12-06 정정 — 예전 표기 `n8n.57tb.art`는 쓰지 않음. 실제 주소는 `index.html`이 부르는 위 주소)
 
 #### 2. 관리자 이메일
 ```
@@ -160,7 +166,7 @@ ADMIN_EMAIL=[관리자_이메일]
 GMAIL_SENDER=[발신용_Gmail_주소]
 
 # Webhook
-N8N_WEBHOOK_URL=https://n8n.57tb.art
+N8N_WEBHOOK_URL=https://dylan-automation.app.n8n.cloud
 ```
 
 ### 📋 Notion 데이터베이스 필드 (17개)
@@ -258,7 +264,7 @@ N8N_WEBHOOK_URL=https://n8n.57tb.art
 
 **시스템 상태:**
 - ✅ 프론트엔드 배포: GitHub Pages
-- ✅ n8n 워크플로우: 3개 활성화
+- ✅ n8n 워크플로우: 1개 활성화 (입구 4개 · 2026-12-06 확인)
 - ✅ Notion 데이터베이스: 설정 완료
 - ✅ Gmail 연동: 인증 완료
 - ✅ 다국어 지원: 한국어/태국어/영어
@@ -421,7 +427,7 @@ A:
 - 이메일: [개발자 이메일 주소]
 
 **긴급 상황:**
-- n8n 서버 다운: n8n.57tb.art 점검
+- n8n 서버 다운: dylan-automation.app.n8n.cloud 점검
 - GitHub Pages 오류: GitHub Status 확인
 
 ## 📊 시스템 성능
@@ -438,7 +444,7 @@ A:
 
 ### 가용성
 - **웹사이트**: GitHub Pages (99.9% 업타임)
-- **n8n**: 자체 호스팅 (n8n.57tb.art)
+- **n8n**: n8n Cloud (dylan-automation.app.n8n.cloud)
 - **Notion**: Notion API (99.9% 업타임)
 
 ## 🛠 운영 메모 (알려진 동작)
